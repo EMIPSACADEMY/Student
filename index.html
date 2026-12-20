@@ -233,9 +233,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 15px;
       cursor: pointer;
     }
 
@@ -263,3 +261,504 @@
       padding: 14px 16px;
       font-weight: 700;
       margin-bottom: 16px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .panel-header {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 16px 18px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-soft);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      height: 46px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+
+    .mini-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-card strong {
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .helper {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-download {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .history-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .history-item small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: var(--nav-bar-height, 0px);
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .nav-btn {
+      min-height: 56px;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(76px + var(--nav-bar-height, 0px));
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Login View -->
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="academy-tag">EMIPS ACADEMY</div>
+      <h1 class="login-title">Student Login</h1>
+      <p class="login-subtitle">Sign in to continue to your portal</p>
+
+      <div class="field">
+        <label for="username">EMAIL ID / USERNAME</label>
+        <div class="input-box">
+          <input id="username" type="text" autocomplete="username" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">PASSWORD</label>
+        <div class="input-box">
+          <input id="password" type="password" autocomplete="current-password" required />
+          <button type="button" id="togglePassword" class="toggle-pass">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">LOGIN</button>
+      <div id="loginError" class="error-text"></div>
+    </form>
+  </section>
+
+  <!-- Portal View -->
+  <section id="portalView" class="portal hidden">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="user-meta">
+          <div id="userAvatar" class="avatar">ST</div>
+          <div>
+            <div id="userName" class="user-name">Student</div>
+            <div class="status-row">
+              <span class="status-dot"></span>
+              <span>Connected</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" type="button" class="icon-btn" title="Refresh">↻</button>
+          <button id="logoutBtn" type="button" class="icon-btn logout" title="Logout">⎋</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="downloadsTab">
+        <div class="stat-banner">
+          <span>↓ Total Downloads</span>
+          <span id="totalDownloads">0</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">☁ Files to Download</div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label for="classSelect">Select Class</label>
+              <select id="classSelect">
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11" selected>Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="subjectSelect">Select Subject</label>
+              <select id="subjectSelect">
+                <option value="Maths" selected>Maths</option>
+                <option value="Science">Science</option>
+              </select>
+            </div>
+
+            <div class="stats-grid">
+              <div class="mini-card">
+                <span>Available Files</span>
+                <strong id="availableCount">0</strong>
+              </div>
+              <div class="mini-card">
+                <span>Total Size</span>
+                <strong id="totalSize">0 KB</strong>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fileSelect">Select a file</label>
+              <select id="fileSelect"></select>
+              <div class="helper">Supported: Documents, Images, PDFs, etc.</div>
+            </div>
+
+            <button id="downloadBtn" type="button" class="btn-download">↓ Download File</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="historyTab" class="hidden">
+        <div class="panel">
+          <div class="panel-header">Download History</div>
+          <div class="panel-body">
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button id="navDownloads" type="button" class="nav-btn active">
+        <span class="nav-icon" aria-hidden="true">☁</span>
+        <span>Downloads</span>
+      </button>
+      <button id="navHistory" type="button" class="nav-btn">
+        <span class="nav-icon" aria-hidden="true">📁</span>
+        <span>History</span>
+      </button>
+    </nav>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Replace with your deployed Google Apps Script web app URL when connecting live Drive files
+    const WEB_APP_URL = "";
+
+    const SAMPLE_FILES = {
+      "Class 9|Maths": [],
+      "Class 9|Science": [],
+      "Class 10|Maths": [],
+      "Class 10|Science": [],
+      "Class 11|Maths": [
+        { name: "Screenshot 2026-12-17 190353.png", sizeKB: 217.75, url: "" }
+      ],
+      "Class 11|Science": [],
+      "Class 12|Maths": [],
+      "Class 12|Science": []
+    };
+
+    const loginView = document.getElementById("loginView");
+    const portalView = document.getElementById("portalView");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    const classSelect = document.getElementById("classSelect");
+    const subjectSelect = document.getElementById("subjectSelect");
+    const fileSelect = document.getElementById("fileSelect");
+    const availableCount = document.getElementById("availableCount");
+    const totalSize = document.getElementById("totalSize");
+    const totalDownloads = document.getElementById("totalDownloads");
+    const historyList = document.getElementById("historyList");
+    const downloadsTab = document.getElementById("downloadsTab");
+    const historyTab = document.getElementById("historyTab");
+    const navDownloads = document.getElementById("navDownloads");
+    const navHistory = document.getElementById("navHistory");
+    const toast = document.getElementById("toast");
+
+    let currentUser = "";
+    let currentFiles = [];
+
+    function formatDateDDMMYYYY(date = new Date()) {
+      const dd = String(date.getDate()).padStart(2, "0");
+      const mm = String(date.getMonth() + 1).padStart(2, "0");
+      const yyyy = date.getFullYear();
+      const hh = String(date.getHours()).padStart(2, "0");
+      const min = String(date.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    function getHistoryKey() {
+      return `emips_history_${currentUser || "guest"}`;
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(getHistoryKey()) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(items) {
+      localStorage.setItem(getHistoryKey(), JSON.stringify(items));
+    }
+
+    function renderHistory() {
+      const items = getHistory();
+      totalDownloads.textContent = String(items.length);
+
+      if (!items.length) {
+        historyList.innerHTML = `<div class="helper">No downloads recorded yet.</div>`;
+        return;
+      }
+
+      historyList.innerHTML = items
+        .map(
+          (item) => `
+            <div class="history-item">
+              <strong>${item.name}</strong>
+              <small>${item.cls} • ${item.subject} • ${item.date}</small>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    async function loadFiles() {
+      const cls = classSelect.value;
+      const subject = subjectSelect.value;
+      const key = `${cls}|${subject}`;
+
+      if (WEB_APP_URL) {
+        try {
+          const res = await fetch(`${WEB_APP_URL}?action=files&class=${encodeURIComponent(cls)}&subject=${encodeURIComponent(subject)}`);
+          const data = await res.json();
+          currentFiles = Array.isArray(data.files) ? data.files : [];
+        } catch {
+          currentFiles = SAMPLE_FILES[key] || [];
+          showToast("Using cached file list");
+        }
+      } else {
+        currentFiles = SAMPLE_FILES[key] || [];
+      }
+
+      availableCount.textContent = String(currentFiles.length);
+      const sumKB = currentFiles.reduce((acc, f) => acc + (Number(f.sizeKB) || 0), 0);
+      totalSize.textContent = `${sumKB.toFixed(2)} KB`;
+
+      if (!currentFiles.length) {
+        fileSelect.innerHTML = `<option value="">No files available</option>`;
+        return;
+      }
+
+      fileSelect.innerHTML = currentFiles
+        .map((f, idx) => `<option value="${idx}">${f.name} (${Number(f.sizeKB || 0).toFixed(2)} KB)</option>`)
+        .join("");
+    }
+
+    togglePassword.addEventListener("click", () => {
+      const isPass = passwordInput.type === "password";
+      passwordInput.type = isPass ? "text" : "password";
+      togglePassword.textContent = isPass ? "Hide" : "Show";
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+
+      const user = document.getElementById("username").value.trim();
+      const pass = passwordInput.value;
+      if (!user || !pass) {
+        loginError.textContent = "Enter both Email ID / Username and Password.";
+        return;
+      }
+
+      currentUser = user.toUpperCase();
+      document.getElementById("userName").textContent = currentUser;
+      document.getElementById("userAvatar").textContent = currentUser.slice(0, 2);
+
+      loginView.classList.add("hidden");
+      portalView.classList.remove("hidden");
+      renderHistory();
+      await loadFiles();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentUser = "";
+      passwordInput.value = "";
+      portalView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", async () => {
+      await loadFiles();
+      showToast("Refreshed");
+    });
+
+    classSelect.addEventListener("change", loadFiles);
+    subjectSelect.addEventListener("change", loadFiles);
+
+    navDownloads.addEventListener("click", () => {
+      downloadsTab.classList.remove("hidden");
+      historyTab.classList.add("hidden");
+      navDownloads.classList.add("active");
+      navHistory.classList.remove("active");
+    });
+
+    navHistory.addEventListener("click", () => {
+      historyTab.classList.remove("hidden");
+      downloadsTab.classList.add("hidden");
+      navHistory.classList.add("active");
+      navDownloads.classList.remove("active");
+      renderHistory();
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const idx = Number(fileSelect.value);
+      const file = currentFiles[idx];
+      if (!file) {
+        showToast("No file selected");
+        return;
+      }
+
+      if (file.url && window.AndroidDownloader && typeof window.AndroidDownloader.downloadFile === "function") {
+        window.AndroidDownloader.downloadFile(file.url, file.name);
+      } else if (file.url) {
+        window.open(file.url, "_blank", "noopener");
+      }
+
+      const history = getHistory();
+      history.unshift({
+        name: file.name,
+        cls: classSelect.value,
+        subject: subjectSelect.value,
+        date: formatDateDDMMYYYY()
+      });
+      saveHistory(history);
+      renderHistory();
+      showToast(`Started: ${file.name}`);
+    });
+  </script>
+</body>
+</html>
