@@ -391,13 +391,24 @@
     }
 
     .nav-btn {
-      padding: 10px 8px;
+      min-height: 56px;
+      padding: 8px 12px;
       border: none;
       background: transparent;
       color: var(--muted);
       font-size: 12px;
       font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 18px;
+      line-height: 1;
     }
 
     .nav-btn.active {
@@ -529,8 +540,14 @@
     </main>
 
     <nav class="bottom-nav">
-      <button id="navDownloads" type="button" class="nav-btn active">Downloads</button>
-      <button id="navHistory" type="button" class="nav-btn">History</button>
+      <button id="navDownloads" type="button" class="nav-btn active">
+        <span class="nav-icon" aria-hidden="true">☁</span>
+        <span>Downloads</span>
+      </button>
+      <button id="navHistory" type="button" class="nav-btn">
+        <span class="nav-icon" aria-hidden="true">📁</span>
+        <span>History</span>
+      </button>
     </nav>
   </section>
 
